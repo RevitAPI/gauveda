@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@theme {
+  /* Earth & ghee palette */
+  --color-cream-50: #fdfaf4;
+  --color-cream-100: #f8f1e4;
+  --color-cream-200: #f0e3cb;
+  --color-cream-300: #e4cfa9;
+
+  --color-earth-400: #a07650;
+  --color-earth-500: #8a5a33;
+  --color-earth-600: #6e4424;
+  --color-earth-700: #56341a;
+  --color-earth-800: #432812;
+  --color-earth-900: #2e1b0c;
+
+  --color-leaf-50: #eef4ef;
+  --color-leaf-100: #d6e6d9;
+  --color-leaf-500: #3d7249;
+  --color-leaf-600: #2f5d3a;
+  --color-leaf-700: #244a2d;
+
+  --color-ghee-300: #f2cf7a;
+  --color-ghee-400: #e6b44c;
+  --color-ghee-500: #c8902e;
+  --color-ghee-600: #a87420;
+
+  --color-kumkum-500: #b4442c;
+  --color-kumkum-600: #963622;
+
+  --radius-card: 1.25rem;
+
+  --animate-fade-in: fade-in 0.5s ease-out both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 text-earth-900 font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-earth-900;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    @apply outline-ghee-500 outline-2 outline-offset-2;
+  }
+
+  ::selection {
+    @apply bg-ghee-300 text-earth-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Subtle woven-jute texture used on warm sections */
+  .bg-jute {
+    background-color: var(--color-cream-100);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgb(138 90 51 / 0.08) 1px, transparent 0),
+      radial-gradient(circle at 3px 3px, rgb(138 90 51 / 0.05) 1px, transparent 0);
+    background-size: 6px 6px;
+  }
+
+  /* Long-form content rendered from admin Markdown */
+  .prose-gauveda {
+    @apply text-earth-800 max-w-none text-[15px] leading-7;
+  }
+  .prose-gauveda h2 {
+    @apply mt-8 mb-3 text-2xl font-semibold;
+  }
+  .prose-gauveda h3 {
+    @apply mt-6 mb-2 text-xl font-semibold;
+  }
+  .prose-gauveda p {
+    @apply my-3;
+  }
+  .prose-gauveda ul {
+    @apply my-3 list-disc space-y-1 pl-6;
+  }
+  .prose-gauveda ol {
+    @apply my-3 list-decimal space-y-1 pl-6;
+  }
+  .prose-gauveda strong {
+    @apply text-earth-900 font-semibold;
+  }
+  .prose-gauveda a {
+    @apply text-leaf-600 underline underline-offset-2;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

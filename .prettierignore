@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+build
+storage
+package-lock.json
+prisma/migrations
+deploy

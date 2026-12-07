@@ -1,0 +1,48 @@
+# /etc/systemd/system/gauveda.service — Gauveda Next.js server
+[Unit]
+Description=Gauveda storefront (Next.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gauveda
+Group=gauveda
+# `current` is a symlink to the active release (see deploy/scripts/release.sh)
+WorkingDirectory=/opt/gauveda/current/.next/standalone
+EnvironmentFile=/etc/gauveda/gauveda.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+Environment=NODE_OPTIONS=--max-old-space-size=384
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+LimitNOFILE=65536
+
+# ── Hardening ──
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+# Uploads + Next.js image cache (inside the release directory)
+ReadWritePaths=/var/lib/gauveda /opt/gauveda/releases
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

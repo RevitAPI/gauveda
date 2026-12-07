@@ -1,0 +1,13 @@
+# Shared TLS settings (Mozilla "intermediate" profile)
+ssl_certificate     /etc/letsencrypt/live/gauvedaenterprises.com/fullchain.pem;
+ssl_certificate_key /etc/letsencrypt/live/gauvedaenterprises.com/privkey.pem;
+
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+ssl_prefer_server_ciphers off;
+
+ssl_session_timeout 1d;
+ssl_session_cache shared:GauvedaSSL:10m;
+ssl_session_tickets off;
+
+# No OCSP stapling: Let's Encrypt certificates no longer include an OCSP URL (2025).
